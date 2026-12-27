@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package inventory;
+
+// خدمات المستودع المطلوبة
+service InventoryService {
+    rpc GetStock (StockRequest) returns (StockResponse);
+    rpc ReserveStock (ReserveRequest) returns (ReserveResponse);
+    rpc RollbackStock (RollbackRequest) returns (RollbackResponse);
+}
+
+// 1. طلب واستجابة جلب الكمية
+message StockRequest {
+    int32 product_id = 1;
+}
+
+message StockResponse {
+    int32 product_id = 1;
+    int32 quantity = 2;
+}
+
+// 2. طلب واستجابة حجز الكمية (عند إنشاء الطلب)
+message ReserveRequest {
+    int32 product_id = 1;
+    int32 quantity = 2;
+}
+
+message ReserveResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+// 3. طلب واستجابة إرجاع الكمية (في حال فشل حفظ الطلب - Rollback)
+message RollbackRequest {
+    int32 product_id = 1;
+    int32 quantity = 2;
+}
+
+message RollbackResponse {
+    bool success = 1;
+}
